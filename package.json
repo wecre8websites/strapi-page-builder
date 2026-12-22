@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "keywords": [],
   "type": "commonjs",
   "exports": {
@@ -27,6 +27,7 @@
     "watch": "strapi-plugin watch",
     "watch:link": "strapi-plugin watch:link",
     "verify": "strapi-plugin verify",
+    "test": "esbuild server/src/services/helpers/template/mediaSizes.ts --format=esm --outfile=.test-build/mediaSizes.mjs --log-level=warning && node --test test/*.test.mjs",
     "test:ts:front": "run -T tsc -p admin/tsconfig.json",
     "test:ts:back": "run -T tsc -p server/tsconfig.json"
   },

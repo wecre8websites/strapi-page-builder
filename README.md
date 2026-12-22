@@ -142,6 +142,16 @@ After configuring Page Builder, you must add a template relation field to any co
 For the Page Editor plugin to be able to connect to your site, you must add the companion [@wecre8websites/strapi-page-builder-react](https://www.npmjs.com/package/@wecre8websites/strapi-page-builder-react) package to your React app configure an editor URL.
 
 
+## Image sizes
+
+A template stores the address of each image you pick. When your site reads a template (REST, GraphQL or the Document Service), the plugin also adds the versions Strapi made of those images:
+
+```json
+{ "root": {}, "content": [], "sizes": { "/uploads/hero.png": [{ "url": "/uploads/small_hero.png", "width": 500 }, { "url": "/uploads/hero.png", "width": 4000 }] } }
+```
+
+They are listed smallest first, with the original last. In your components, read them with `useMediaSizes` from the companion package (1.3.0 or later). `sizes` is worked out on each read and never saved. It is left out for private upload providers, and when a template is reached by populating a relation instead of being read itself. To get larger versions, set [`breakpoints`](https://docs.strapi.io/cms/features/media-library) in the upload plugin's configuration.
+
 ## 📝 License
 
 [MIT License](LICENSE.md)
